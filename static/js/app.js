@@ -3,6 +3,7 @@
   const KEY_USERS = 'portal.users';
   const KEY_SESSION = 'portal.session';
   const SITE = '智遇灵搭（重庆）科技有限公司';
+  const PLATFORM_CONTACT = '联系平台客服：400-000-0001';
   const DEMO = { name: 'demo', pw: 'demo12345' };
   const DEMO_POSTS = [
     { cat: 'web', title: '企业官网建设,含小程序联动', content: '提供企业官网定制与小程序联动开发,一站式交付。你可以在会员中心编辑或删除它。' },
@@ -19,7 +20,16 @@
   const catOf = (id) => cats().find((c) => c.id === id);
   const posts = () => {
     let p = load(KEY_POSTS, null);
-    if (!p) { p = window.SEED.posts; save(KEY_POSTS, p); }
+    if (!p) {
+      p = window.SEED.posts;
+      save(KEY_POSTS, p);
+    } else {
+      const normalized = p.map((post) =>
+        post.contact === '电话:400-000-0001' ? { ...post, contact: PLATFORM_CONTACT } : post
+      );
+      if (normalized.some((post, index) => post !== p[index])) save(KEY_POSTS, normalized);
+      p = normalized;
+    }
     return p.slice().sort((a, b) => b.id - a.id);
   };
   const addPost = (post) => {
@@ -68,7 +78,7 @@
       const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
       users.push({ name: DEMO.name, salt, hash: await hash(DEMO.pw, salt) });
       save(KEY_USERS, users);
-      DEMO_POSTS.forEach((p) => addPost({ ...p, author: DEMO.name, contact: '电话:400-000-0001' }));
+      DEMO_POSTS.forEach((p) => addPost({ ...p, author: DEMO.name, contact: PLATFORM_CONTACT }));
     }
     save(KEY_SESSION, { name: DEMO.name });
   }

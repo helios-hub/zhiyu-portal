@@ -33,7 +33,7 @@
           <h1>${App.esc(p.title)}</h1>
           <div class="info"><span class="tag">${App.esc(c.name)}</span><span>发布者:${App.esc(p.author)}</span><span>日期:${App.esc(p.date)}</span><span>浏览:${p.views + 1}</span></div>
           <div class="content">${App.esc(p.content)}</div>
-          <div class="contact-box"><b>联系方式:</b>${App.esc(p.contact)}</div>
+          <div class="contact-box">${App.esc(p.contact)}</div>
           ${u && u.name === p.author ? '<p><button class="btn btn-danger" id="del" type="button">删除这条信息</button></p>' : ''}
         </article>`;
       const del = document.getElementById('del');
