@@ -16,8 +16,8 @@
   </main>
   <footer id="site-footer"></footer>
 
-  <script src="static/js/data.js?v=1794301296"></script>
-  <script src="static/js/app.js?v=1794301296"></script>
+  <script src="static/js/data.js?v=20261215-catalog21"></script>
+  <script src="static/js/app.js?v=20261215-catalog21"></script>
   <script>
     const params = new URLSearchParams(location.search);
     const cat = App.catOf(params.get('cat')) ? params.get('cat') : '';
@@ -36,7 +36,7 @@
       `<a href="${link({ cat: '' })}" class="${cat ? '' : 'active'}">全部</a>` +
       App.cats().map((c) => `<a href="${link({ cat: c.id })}" class="${c.id === cat ? 'active' : ''}">${App.esc(c.name)}</a>`).join('');
 
-    const found = App.posts().filter((p) => !cat || p.cat === cat);
+    const found = App.catalogPosts().filter((p) => !cat || p.cat === cat);
     const pages = Math.max(1, Math.ceil(found.length / PER));
     const cur = Math.min(page, pages);
 

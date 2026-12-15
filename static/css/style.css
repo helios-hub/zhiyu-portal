@@ -94,6 +94,7 @@ a:hover { color: var(--blue); }
 .detail .info { color: var(--muted); font-size: 14px; display: flex; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .detail .content { white-space: pre-wrap; padding: 18px 0; font-size: 16px; }
 .contact-box { background: #fff8eb; border: 1px solid #fedf89; border-radius: var(--radius); padding: 12px 16px; }
+.contact-box a { color: var(--blue); font-weight: 700; text-decoration: underline; }
 .empty { text-align: center; color: var(--muted); padding: 40px 0; }
 
 /* forms */

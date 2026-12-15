@@ -40,18 +40,19 @@
 
   <footer id="site-footer"></footer>
 
-  <script src="static/js/data.js?v=1794301296"></script>
-  <script src="static/js/app.js?v=1794301296"></script>
+  <script src="static/js/data.js?v=20261215-catalog21"></script>
+  <script src="static/js/app.js?v=20261215-catalog21"></script>
   <script>
     App.layout('home');
-    const all = App.posts();
-    const hottest = all.slice().sort((a, b) => b.views - a.views).slice(0, 10);
+    const catalog = App.catalogPosts();
+    const summary = App.catalogSummary();
+    const hottest = catalog.slice().sort((a, b) => b.views - a.views).slice(0, 10);
     document.getElementById('hot-list').innerHTML = hottest.map((p, i) =>
       `<li><span class="no">${i + 1}</span><a class="t" href="detail.html?id=${p.id}">${App.esc(p.title)}</a></li>`).join('');
     document.getElementById('stats').innerHTML =
-      `<div><b>${all.length}</b>条信息</div><div><b>${App.cats().length}</b>个分类</div>`;
+      `<div><b>${summary.posts}</b>条信息</div><div><b>${summary.categories}</b>个分类</div><div><b>${summary.publishers}</b>个发布者</div>`;
     document.getElementById('sections').innerHTML = App.cats().map((c) => {
-      const items = all.filter((p) => p.cat === c.id).slice(0, 5);
+      const items = catalog.filter((p) => p.cat === c.id).slice(0, 5);
       return `<section class="section" aria-labelledby="h-${c.id}">
         <div class="section-head"><h2 id="h-${c.id}">${App.esc(c.name)}</h2><a href="list.html?cat=${c.id}">查看更多</a></div>
         <div class="grid">${items.map(App.card).join('') || '<p class="empty">暂无信息</p>'}</div></section>`;

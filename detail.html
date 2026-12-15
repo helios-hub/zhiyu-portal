@@ -11,8 +11,8 @@
   <main class="wrap" id="main"></main>
   <footer id="site-footer"></footer>
 
-  <script src="static/js/data.js?v=1794301296"></script>
-  <script src="static/js/app.js?v=1794301296"></script>
+  <script src="static/js/data.js?v=20261215-catalog21"></script>
+  <script src="static/js/app.js?v=20261215-catalog21"></script>
   <script>
     const id = parseInt(new URLSearchParams(location.search).get('id'), 10);
     const p = App.posts().find((x) => x.id === id);
@@ -26,6 +26,10 @@
       App.bumpViews(id);
       const c = App.catOf(p.cat);
       const u = App.me();
+      const publisher = App.isCatalogPost(p) ? App.publisherOf(p) : null;
+      const contact = publisher
+        ? `<div class="contact-box">联系电话：<a href="tel:${publisher.phone}">${App.esc(publisher.phone)}</a></div>`
+        : `<div class="contact-box">${App.esc(p.contact)}</div>`;
       document.title = `${p.title} - 智遇灵搭（重庆）科技有限公司`;
       main.innerHTML = `
         <div class="crumbs"><a href="index.html">首页</a> &gt; <a href="list.html?cat=${c.id}">${App.esc(c.name)}</a> &gt; 详情</div>
@@ -33,8 +37,8 @@
           <h1>${App.esc(p.title)}</h1>
           <div class="info"><span class="tag">${App.esc(c.name)}</span><span>发布者:${App.esc(p.author)}</span><span>日期:${App.esc(p.date)}</span><span>浏览:${p.views + 1}</span></div>
           <div class="content">${App.esc(p.content)}</div>
-          <div class="contact-box">${App.esc(p.contact)}</div>
-          ${u && u.name === p.author ? '<p><button class="btn btn-danger" id="del" type="button">删除这条信息</button></p>' : ''}
+          ${contact}
+          ${App.canManagePost(p, u) ? '<p><button class="btn btn-danger" id="del" type="button">删除这条信息</button></p>' : ''}
         </article>`;
       const del = document.getElementById('del');
       if (del) del.addEventListener('click', () => {
